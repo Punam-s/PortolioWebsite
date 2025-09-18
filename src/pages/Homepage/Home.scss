@@ -2,30 +2,21 @@
 
 // Hero Main Banner Section CSS
 .hero-banner-section {
-    clip-path: ellipse(90% 100% at 50% 0%);
-    min-height: 90vh;
+    clip-path: ellipse(130% 100% at 50% 0%);
+    min-height: 75vh;
     position: relative;
+
+    @include media-breakpoint-up(md) {
+        clip-path: ellipse(100% 100% at 50% 0%);
+    }
+
+    @include media-breakpoint-up(xl) {
+        clip-path: ellipse(90% 100% at 50% 0%);
+    }
 
     .app-btn-wrapper {
         img {
-            width: 120px;
-        }
-    }
-}
-
-// Common Bounce Animation CSS
-.animate-bounce {
-    animation: bounce 2s infinite;
-
-    @keyframes bounce {
-
-        0%,
-        100% {
-            transform: translateY(0);
-        }
-
-        50% {
-            transform: translateY(-8px);
+            width: 150px;
         }
     }
 }

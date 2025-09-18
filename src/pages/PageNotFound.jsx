@@ -6,7 +6,7 @@ export const PageNotFound = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="pageNotFound py-4">
+    <div className="pageNotFound py-3">
       <div className="container-xl">
         <div className="no-data-wrapper bg-white rounded-4 px-3 py-5">
           <div className="text-center mx-auto" style={{ maxWidth: '600px' }}>

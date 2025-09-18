@@ -27,12 +27,12 @@ const Privacy = () => {
                             <div className="main-heading mb-3">1. Information We Collect</div>
                             <div className="cover-wrapper mb-4">
                                 <div className="fs-16 fw-bold text-warning mb-2">In the App</div>
-                                <div className="fs-14 fw-semibold text-theme4 mb-2">Required:</div>
+                                <div className="fs-14 fw-semibold text-theme3 mb-2">Required:</div>
                                 <ul className="list-disc mb-3">
                                     <li className="mb-2">Age (to provide age-appropriate content).</li>
                                     <li>Username (a nickname chosen by the user, not their real name).</li>
                                 </ul>
-                                <div className="fs-14 fw-semibold text-theme4 mb-2">Optional / On Subscription:</div>
+                                <div className="fs-14 fw-semibold text-theme3 mb-2">Optional / On Subscription:</div>
                                 <ul className="list-disc mb-0">
                                     <li className="mb-2">Parent’s Email Address and Password (for creating and managing a subscription account).</li>
                                     <li>Not Collected: We do not collect real names, phone numbers, home addresses, or behavioral tracking data.</li>
@@ -41,7 +41,7 @@ const Privacy = () => {
 
                             <div className="cover-wrapper">
                                 <div className="fs-16 fw-bold text-warning mb-1">On the Website</div>
-                                <div className="fs-14 fw-semibold text-theme4 mb-2">Teacher/Partner Sign-up:</div>
+                                <div className="fs-14 fw-semibold text-theme3 mb-2">Teacher/Partner Sign-up:</div>
                                 <ul className="list-disc m-0">
                                     <li>Email Address (for communication and account setup).</li>
                                 </ul>

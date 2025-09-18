@@ -13,13 +13,13 @@ export const Header = () => {
   };
 
   return (
-    <div className="top-header fixed-top">
+    <div className="top-header sticky-top">
       {/* <div className="announcement-bar bg-primary py-2">
         <div className="container-xl">
           <div className="discription fs-12 text-white text-center">You're exploring the <span className="fw-semibold text-danger">Beta version</span>. Some features may be handled manually.</div>
         </div>
       </div> */}
-      <nav className="navbar navbar-light bg-primary navbar-expand-lg py-4" data-bs-theme="light" style={{ minHeight: "61px" }}>
+      <nav className="navbar navbar-light bg-primary navbar-expand-md py-2 py-md-3 py-xxl-4" data-bs-theme="light" style={{ minHeight: "61px" }}>
         <div className="container-xl">
           {/* Logo */}
           <Link className="navbar-brand logo-wrapper text-center p-0" to={"/"}>
@@ -27,8 +27,8 @@ export const Header = () => {
           </Link>
 
           {/* Mobile toggle (targets offcanvas) */}
-          <button className="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasTopHeader" aria-controls="offcanvasTopHeader">
-            <span className="navbar-toggler-icon"></span>
+          <button className="navbar-toggler border border-light shadow-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasTopHeader" aria-controls="offcanvasTopHeader">
+            <i className="bi bi-list fs-3 text-light"></i>
           </button>
 
           {/* Offcanvas menu with overlay */}

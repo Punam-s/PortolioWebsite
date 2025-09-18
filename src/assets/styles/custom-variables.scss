@@ -4,21 +4,23 @@
 $enable-negative-margins: true;
 
 $theme1: #2F327D;
-$theme2: #F9E2C5;
-$theme3: #A2845E;
-$theme4: #1a2028;
+$theme2: #252641;
+$theme3: #1a2028;
+$theme4: #B2B3CF;
+$theme5: #83839A;
+$theme6: #5B72EE;
 
 $primary: #49BBBD;
-$success: #027A48;
+$success: #00CBB8;
 $warning: #F48C06;
 $info: #29B9E7;
 $danger: #eb5757;
 $gradient: linear-gradient(180deg, #009688, #0288d1);
-$placeholder-clr: #667085;
+$placeholder-clr: $theme5;
 
 $body-color: #696984;
 $btn-border-radius: 60px;
-$input-border-color: #bac1cc;
+$input-border-color: $theme5;
 $input-border-radius: 0.30rem;
 // $font-size-base: 0.875rem;
 $font-family-base: "Poppins", sans-serif;
@@ -32,9 +34,15 @@ $btn-padding-x: 1rem;
 @import "~bootstrap/scss/variables"; // sets default vars like $indigo, $blue
 @import "~bootstrap/scss/mixins";
 
+// Add new breakpoint (xxl-extra)
+$grid-breakpoints: map-merge($grid-breakpoints,
+    (xxl-extra: 1680px));
 
 // Override just what you need
-$container-max-widths: map-merge($container-max-widths, (xl: 1170px));
+$container-max-widths: map-merge($container-max-widths,
+    (xl: 1170px, // keep your custom XL
+      xxl-extra: 1470px // custom width for >= 1680px
+    ));
 
 /* ----------------------------------
   3. Extend Theme Colors and Utilities (BEFORE importing utilities)
@@ -44,4 +52,38 @@ $theme-colors: map-merge($theme-colors,
       "theme2": $theme2,
       "theme3": $theme3,
       "theme4": $theme4,
+      "theme5": $theme5,
+      "theme6": $theme6,
     ));
+
+// 5. Fix Button Variant
+// Force white text on primary & warning buttons
+.btn-primary {
+  @include button-variant($background: $primary,
+    $border: $primary,
+    $color: #fff,
+    $hover-background: shade-color($primary, 10%),
+    $hover-border: shade-color($primary, 12%),
+    $hover-color: #fff,
+    $active-background: shade-color($primary, 15%),
+    $active-border: shade-color($primary, 20%),
+    $active-color: #fff,
+    $disabled-background: $primary,
+    $disabled-border: $primary,
+    $disabled-color: #fff);
+}
+
+.btn-warning {
+  @include button-variant($background: $warning,
+    $border: $warning,
+    $color: #fff,
+    $hover-background: shade-color($warning, 10%),
+    $hover-border: shade-color($warning, 12%),
+    $hover-color: #fff,
+    $active-background: shade-color($warning, 15%),
+    $active-border: shade-color($warning, 20%),
+    $active-color: #fff,
+    $disabled-background: $warning,
+    $disabled-border: $warning,
+    $disabled-color: #fff);
+}
