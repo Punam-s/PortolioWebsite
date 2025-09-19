@@ -166,9 +166,7 @@ body {
 }
 
 .form-label {
-  color: #344054;
-  // font-size: $font-size-base;
-  font-weight: $font-weight-medium;
+  color: $theme2;
   margin-bottom: 6px;
 }
 
@@ -470,45 +468,39 @@ footer {
 // Start: About Us Page CSS
 .about-cmpny-sec {
   .item-wrapper {
-    box-shadow: 0 10px 60px rgba($theme1, 0.5);
+    box-shadow: 0 10px 60px rgba($theme1, 0.08);
+    padding-top: 60px !important;
+
+    @include media-breakpoint-up(xxl-extra) {
+      padding-top: 90px !important;
+    }
 
     .icon {
-      width: 100px;
-      height: 100px;
+      width: 80px;
+      height: 80px;
       border-radius: 50%;
-    }
-  }
-}
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
 
-// Counters
-.counters-section {
-  &:before {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    opacity: 0.10;
-    background-image: url('./assets/images/pattern.jpeg');
-    background-repeat: no-repeat;
-    background-size: cover;
-  }
+      @include media-breakpoint-up(xxl-extra) {
+        top: -50px;
+      }
 
-  .counter-item {
-    color: $white;
-    text-align: center;
+      img {
 
-    img {
-      width: 100px;
-    }
+        @include media-breakpoint-down(xxl-extra) {
+          width: 40px;
+          height: 40px;
+          object-fit: contain;
+        }
+      }
 
-    .counter-label {
-      color: $white;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 1px;
-      margin: 0;
+      @include media-breakpoint-up(xxl-extra) {
+        width: 100px;
+        height: 100px;
+      }
     }
   }
 }
@@ -517,17 +509,9 @@ footer {
 
 // Start: Contact Us Page CSS
 .ContactUs-Page {
-  .multiple-cards-wrapper {
-    grid-template-columns: 1fr;
-
-    /* Stack on mobile */
-    @include media-breakpoint-up(sm) {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .info-box {
-      min-height: 200px;
-    }
+  .form-wrapper button {
+    max-width: 325px;
+    width: 100%;
   }
 }
 
@@ -536,17 +520,17 @@ footer {
 
 // Common Bounce Animation CSS
 .animate-bounce {
-    animation: bounce 2s infinite;
+  animation: bounce 2s infinite;
 
-    @keyframes bounce {
+  @keyframes bounce {
 
-        0%,
-        100% {
-            transform: translateY(0);
-        }
-
-        50% {
-            transform: translateY(-8px);
-        }
+    0%,
+    100% {
+      transform: translateY(0);
     }
+
+    50% {
+      transform: translateY(-8px);
+    }
+  }
 }

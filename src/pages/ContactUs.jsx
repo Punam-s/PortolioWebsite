@@ -1,108 +1,135 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Row, Col, Form, Button } from 'react-bootstrap';
+import { Link, useNavigate } from 'react-router-dom';
+import { Button, Row, Col, Form } from 'react-bootstrap';
+import MailIcon from '../assets/images/icons/mail-icon.svg';
 
 export const ContactUs = () => {
+    const navigate = useNavigate();
+
     return (
         <div className="ContactUs-Page">
-            {/* Breadcrumb Banner Section */}
-            <section className="breadcrumb-banner-section py-5">
-                <div className="container-xl position-relative z-1">
-                    <div className="page-header text-white text-uppercase text-center">
-                        <div className="section-heading text-white mb-2">Contact Us</div>
-                        <ul className="list-unstyled d-flex justify-content-center gap-2 mb-0">
-                            <li><Link to="index.html" className="text-white">Home</Link></li>
-                            <li><span>/</span></li>
-                            <li className="text-warning">Contact</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            {/* Contact Form Section */}
-            <section className="contact-form-sec py-5">
-                <div className="container-xl my-md-4">
-                    <div className="heading-wrapper text-center mx-auto mb-4 pb-2 pb-md-4" style={{ maxWidth: '600px' }}>
-                        <div className="label-heading mb-2">Need Help?</div>
-                        <div className="section-heading mb-2">Get In Touch With Us</div>
-                    </div>
-
-                    <Row className="gx-3 gx-md-4 gx-lg-5 gy-5">
-                        <Col lg={6}>
-                            <div className="multiple-cards-wrapper h-100 d-grid gap-4 grid-cols-1 grid-md-cols-2">
-                                <div className="info-box h-100 animate-bounce d-flex flex-column align-items-center justify-content-center text-center border rounded-4 shadow px-3 py-4">
-                                    <div className="icon d-flex align-items-center justify-content-center bg-primary bg-opacity-25 rounded-circle mb-4" style={{ height: '50px', width: '50px' }}>
-                                        <i className="fs-4 bi bi-globe text-primary"></i>
-                                    </div>
-                                    <div className="details">
-                                        <div className="fs-16 fw-semibold text-black mb-1">Our Website</div>
-                                        <p className="fs-14 text-muted m-0">https://kridemy.com/</p>
-                                    </div>
-                                </div>
-                                <div className="info-box h-100 animate-bounce d-flex flex-column align-items-center justify-content-center text-center border rounded-4 shadow px-3 py-4">
-                                    <div className="icon d-flex align-items-center justify-content-center bg-success bg-opacity-25 rounded-circle mb-4" style={{ height: '50px', width: '50px' }}>
-                                        <i className="fs-4 bi bi-headset text-success"></i>
-                                    </div>
-                                    <div className="details">
-                                        <div className="fs-16 fw-semibold text-black mb-1">Call Us On</div>
-                                        <p className="fs-14 text-muted m-0">+91 986 888 0000</p>
-                                    </div>
-                                </div>
-                                <div className="info-box h-100 animate-bounce d-flex flex-column align-items-center justify-content-center text-center border rounded-4 shadow px-3 py-4">
-                                    <div className="icon d-flex align-items-center justify-content-center bg-info bg-opacity-25 rounded-circle mb-4" style={{ height: '50px', width: '50px' }}>
-                                        <i className="fs-4 bi bi-envelope-fill text-info"></i>
-                                    </div>
-                                    <div className="details">
-                                        <div className="fs-16 fw-semibold text-black mb-1">Email Us</div>
-                                        <p className="fs-14 text-muted m-0">customercare@kridemy.com</p>
-                                    </div>
-                                </div>
-                                <div className="info-box h-100 animate-bounce d-flex flex-column align-items-center justify-content-center text-center border rounded-4 shadow px-3 py-4">
-                                    <div className="icon d-flex align-items-center justify-content-center bg-danger bg-opacity-25 rounded-circle mb-4" style={{ height: '50px', width: '50px' }}>
-                                        <i className="fs-4 bi bi-geo-alt-fill text-danger"></i>
-                                    </div>
-                                    <div className="details">
-                                        <div className="fs-16 fw-semibold text-black mb-1">Our Location</div>
-                                        <p className="fs-14 text-muted m-0">66 Broklyn Street New York</p>
+            {/* Hero Banner Section */}
+            <section className="hero-banner-section bg-primary d-flex align-items-center py-5 py-md-0">
+                <div className="container-xl position-relative my-md-0">
+                    <Row className="align-items-center g-4">
+                        <Col md={6}>
+                            <div className="content-wrapper text-center text-md-start">
+                                <div className="hero-heading text-light lh-sm mb-3"><span className="text-warning">Contact</span> with us!</div>
+                                <div className="fs-4 text-white">Learn English for work, school, and daily life.</div>
+                                <div className="wrapper mt-4 mt-xl-5 pt-xl-2 pt-xxl-5">
+                                    <div className="fs-4 fw-semibold text-white mb-3">Download Yoospeak App</div>
+                                    <div className="app-btn-wrapper d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+                                        <Link className="text-md-end" to={'https://play.google.com/store/games'} target="_blank">
+                                            <img src={require('../assets/images/play-store.png')} className="img-fluid rounded-3" alt='Google Play Store' />
+                                        </Link>
+                                        <Link to={'https://appstoreconnect.apple.com/login'} target="_blank">
+                                            <img src={require('../assets/images/app-store.png')} className="img-fluid rounded-3" alt='App Store' />
+                                        </Link>
                                     </div>
                                 </div>
                             </div>
                         </Col>
-                        <Col lg={6}>
-                            <Form className="contact-form-wrapper d-flex flex-column gap-3">
-                                <div className="form-group">
-                                    <Form.Control type="text" className="border bg-light px-3 py-3" placeholder="Enter your name" name="name" required />
-                                </div>
-                                <div className="form-group">
-                                    <Form.Control type="email" className="border bg-light px-3 py-3" placeholder="Enter your email" name="email" required />
-                                </div>
-                                <div className="form-group">
-                                    <Form.Control type="tel" className="border bg-light px-3 py-3" placeholder="Enter phone number" name="phone" required />
-                                </div>
-                                <div className="form-group">
-                                    <Form.Select className="border bg-light px-3 py-3" required>
-                                        <option value="" selected disabled>Who are you ?</option>
-                                        <option value="Student">Student</option>
-                                        <option value="Teacher">Teacher</option>
-                                        <option value="Parent">Parent</option>
-                                        <option value="Other">Other</option>
-                                    </Form.Select>
-                                </div>
-                                <div className="form-group">
-                                    <Form.Control as="textarea" rows={5} name="message" className="border bg-light px-3 py-3" placeholder="Write message" required />
-                                </div>
-                                <div className="btn-wrapper">
-                                    <Button type="submit" va className="btn btn-custom w-100 py-3">Submit Now <i className="bi bi-arrow-right"></i></Button>
-                                </div>
-                            </Form>
+                        <Col md={6} className="text-center">
+                            <div className="img-wrapper text-center">
+                                <img src={require('../assets/images/about-hero-img.png')} alt="Banner" className="img-fluid w-100 mb-n4" />
+                            </div>
                         </Col>
                     </Row>
                 </div>
             </section>
 
-            {/* Location Map Section */}
-            <section className="location-map" >
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24275.292909952877!2d-74.4614855175898!3d40.48828017138096!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c3c355f06a92a5%3A0x25925506798e230c!2sNew%20Brunswick%2C%20NJ%2C%20USA!5e0!3m2!1sen!2sin!4v1757600137845!5m2!1sen!2sin" className="w-100 d-block border" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style={{ height: '50vh' }}></iframe>
+            {/* About Company Section */}
+            <section className="about-cmpny-sec py-5">
+                <div className="container-xl my-md-4">
+                    <div className="heading-wrapper text-center mx-auto mb-5" style={{ maxWidth: '837px' }}>
+                        <div className="section-heading mb-2 mb-xl-3"><span>Contact</span> us today!</div>
+                        <div className="sub-title description">
+                            Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                        </div>
+                    </div>
+                    <Form className="form-wrapper mx-auto" style={{ maxWidth: '800px' }}>
+                        <Row className="g-4">
+                            <Col md={6}>
+                                <Form.Group controlId="firstName">
+                                    <Form.Label>First Name</Form.Label>
+                                    <Form.Control type="text" placeholder="Enter your first name" className="px-3" />
+                                </Form.Group>
+                            </Col>
+                            <Col md={6}>
+                                <Form.Group controlId="lastName">
+                                    <Form.Label>Last Name</Form.Label>
+                                    <Form.Control type="text" placeholder="Enter your last name" className="px-3" />
+                                </Form.Group>
+                            </Col>
+
+                            <Col md={6}>
+                                <Form.Group controlId="email">
+                                    <Form.Label>Email</Form.Label>
+                                    <Form.Control type="email" placeholder="Enter your email" className="px-3" />
+                                </Form.Group>
+                            </Col>
+                            <Col md={6}>
+                                <Form.Group controlId="phone">
+                                    <Form.Label>Phone</Form.Label>
+                                    <Form.Control type="text" placeholder="Enter your phone" className="px-3" />
+                                </Form.Group>
+                            </Col>
+
+                            <Col xs={12}>
+                                <Form.Group controlId="message" className="mb-4">
+                                    <Form.Label>Message</Form.Label>
+                                    <Form.Control as="textarea" rows={5} placeholder="Enter your message" className="px-3" />
+                                </Form.Group>
+                            </Col>
+                        </Row>
+
+                        <div className="btn-wrapper text-center pt-2">
+                            <Button type="submit" variant='primary' className="btn-custom">Send</Button>
+                        </div>
+                    </Form>
+                </div>
+            </section>
+
+            {/* IWT Section */}
+            <section className="iwt-section pt-md-3 pt-xxl-extra-5 pb-5">
+                <div className="container-xl mb-md-4">
+                    <Row className="g-4 g-lg-5">
+                        <Col md={6}>
+                            <div className="item-wrapper h-100 position-relative rounded-4 overflow-hidden">
+                                <img src={require('../assets/images/contact-img1.png')} className="img-fluid h-100 w-100 object-fit-cover rounded-4" alt="Practice Together" />
+                                <div className="btn-wrapper bg-black bg-opacity-50 d-flex align-items-center justify-content-center position-absolute start-0 top-0 end-0 bottom-0 text-center">
+                                    <Button variant='outline-light' className="btn-custom">Support</Button>
+                                </div>
+                            </div>
+                        </Col>
+                        <Col md={6}>
+                            <div className="item-wrapper h-100 position-relative rounded-4 overflow-hidden">
+                                <img src={require('../assets/images/practice-together.png')} className="img-fluid h-100 w-100 object-fit-cover rounded-4" alt="Practice Together" />
+                                <div className="btn-wrapper bg-black bg-opacity-50 d-flex flex-column align-items-center justify-content-center position-absolute start-0 top-0 end-0 bottom-0 text-center">
+                                    <div className="fs-2 fw-semibold text-white text-uppercase mb-4">Connect With Us</div>
+                                    <div className="social-wrapper d-flex flex-wrap gap-5">
+                                        <Link to={'tel:+911234567890'} target="_blank" rel="noopener noreferrer"><i className="bi bi-telephone fs-2 text-white"></i></Link>
+                                        <Link to={'mailto:test@example.com'} target="_blank" rel="noopener noreferrer"><img src={MailIcon} alt='Mail Icon' className="img-fluid" style={{ width: '45px' }} /></Link>
+                                        <Link to={'https://wa.me/'} target="_blank" rel="noopener noreferrer"><i className="bi bi-whatsapp fs-2 text-white"></i></Link>
+                                    </div>
+                                </div>
+                            </div>
+                        </Col>
+                    </Row>
+                </div>
+            </section>
+
+            {/* Practice Together Section */}
+            <section className="practice-together-section py-md-3 py-xxl-5">
+                <div className="container-xl mb-5">
+                    <div className="img-wrapper position-relative text-center">
+                        <img src={require('../assets/images/practice-together.png')} className="img-fluid w-100 object-fit-cover rounded-4" alt="Practice Together" style={{ minHeight: '300px' }} />
+                        <div className="heading-wrapper position-absolute w-100 top-50 start-50 translate-middle text-center mt-xl-n5 mx-auto p-3" style={{ maxWidth: '600px' }}>
+                            <div className="fs-2 fw-semibold text-white text-uppercase mb-4">Practice Together, Learn Together</div>
+                            <Button variant='warning' className="btn-custom">Learn More</Button>
+                        </div>
+                    </div>
+                </div>
             </section>
         </div>
     )
