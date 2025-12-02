@@ -1,8 +1,8 @@
 /* ----------------------------------
   1. Import Google Fonts (CSS only)
 ---------------------------------- */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
 /* ----------------------------------
 2. Custom Variables and colors
@@ -26,6 +26,10 @@ body {
   margin: 0;
 }
 
+.main-content-wrapper {
+  overflow-x: hidden;
+}
+
 .font-inter {
   font-family: "Inter", sans-serif;
 }
@@ -35,18 +39,10 @@ body {
 }
 
 .hero-heading {
-  color: $white;
   font-size: 30px;
+  font-size: clamp(34px, 3vw, 40px);
   font-weight: 700;
   line-height: normal;
-
-  @include media-breakpoint-up(xl) {
-    font-size: 40px;
-  }
-
-  @include media-breakpoint-up(xxl-extra) {
-    font-size: 48px;
-  }
 
   span {
     color: $warning;
@@ -55,49 +51,13 @@ body {
 
 .main-heading {
   color: $theme1;
-  font-size: 25px;
-  font-weight: 600;
-  line-height: normal;
-
-  @include media-breakpoint-up(md) {
-    font-size: 30px;
-  }
-
-  @include media-breakpoint-up(xl) {
-    font-size: 35px;
-  }
-
-  @include media-breakpoint-up(xxl-extra) {
-    font-size: 40px;
-  }
-
-  span {
-    color: $warning;
-  }
-}
-
-.section-heading {
-  color: $theme1;
-  font-size: 30px;
+  font-size: clamp(30px, 3vw, 35px);
   font-weight: 700;
   line-height: normal;
 
-  @include media-breakpoint-up(xl) {
-    font-size: 36px;
-  }
-
   span {
     color: $warning;
   }
-}
-
-.sub-title {
-  font-size: 18px;
-
-  @include media-breakpoint-up(xxl-extra) {
-    font-size: 22px;
-  }
-
 }
 
 .fs-12 {
@@ -137,14 +97,14 @@ body {
 
 .btn-custom {
   font-size: 16px;
-  // font-weight: 500;
+  font-weight: 500;
   min-height: 48px;
   min-width: 180px;
   padding: 6px 1.5rem;
   transition: all 0.3s;
 
   @include media-breakpoint-up(md) {
-    min-height: 60px;
+    min-height: 55px;
   }
 }
 
@@ -166,7 +126,7 @@ body {
 }
 
 .form-label {
-  color: $theme2;
+  color: $primary;
   margin-bottom: 6px;
 }
 
@@ -184,10 +144,6 @@ body {
   color: var(--bs-body-color);
   font-size: 1rem;
   min-height: 48px;
-
-  @include media-breakpoint-up(md) {
-    min-height: 60px;
-  }
 }
 
 .form-control::placeholder {
@@ -277,41 +233,19 @@ input[type="time"]:invalid:before {
   background: #555;
 }
 
-// Table style customization
-.table-custom-wrapper {
-  border: 1px solid var(--bs-border-color);
-  border-radius: 8px;
+// Common Overlay Background CSS
+.overlay-wrapper {
+  position: relative;
 
-  .badge {
-    min-width: 75px;
-    font-size: 12px;
-    font-weight: 500;
-    text-transform: capitalize;
-    border-radius: 4px;
-  }
-}
-
-// react-select npm customisation
-.custom-select {
-
-  .css-13cymwt-control,
-  .css-t3ipsp-control {
-    border-color: $input-border-color;
-    color: var(--bs-body-color);
-    font-size: 14px;
-    min-height: 45px;
-    box-shadow: none;
-  }
-
-  .css-13cymwt-control:hover {
-    border-color: $input-border-color;
-
-  }
-
-  .css-t3ipsp-control,
-  .css-t3ipsp-control:hover {
-    border-color: rgba($primary, 0.5);
-    box-shadow: 0 0 0 0.25rem rgba($primary, 0.25);
+  &:before {
+    background-color: rgba($black, 0.5);
+    content: "";
+    display: block;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
   }
 }
 
@@ -325,54 +259,13 @@ input[type="time"]:invalid:before {
   .navbar-nav {
     .nav-link {
       color: $white;
-      font-size: 18px;
-      font-weight: 300;
-
-      @include media-breakpoint-up(xxl-extra) {
-        font-size: 22px;
-      }
+      font-size: 1rem;
 
       &.active,
       &:hover {
-        color: $warning;
-      }
-
-      img {
-        width: 24px;
-      }
-
-      i {
-        font-size: 20px;
+        color: $theme2;
       }
     }
-  }
-
-  .icons-nav {
-    .nav-link {
-      color: $secondary;
-    }
-  }
-
-  .account-menu {
-    .dropdown-menu {
-      top: 8px !important;
-      width: 220px;
-
-      .dropdown-item {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-    }
-
-    .dropdown-toggle:after {
-      display: none;
-    }
-  }
-
-  .chip-wrapper .chip-img {
-    height: 34px;
-    width: 34px;
   }
 }
 
@@ -386,81 +279,38 @@ input[type="time"]:invalid:before {
 
 // Start: Footer Section CSS
 footer {
-
-  .nav {
-    .nav-item:not(:last-child) {
-      position: relative;
-
-      &:after {
-        content: "";
-        height: 18px;
-        width: 1px;
-        background: rgba($theme4, 0.5);
-        display: block;
-        position: absolute;
-        right: 0;
-        top: 50%;
-        transform: translateY(-50%);
-      }
-    }
-
-    .nav-link {
-      color: $theme4;
-      font-size: 18px;
-      padding: 0;
+  .social-sec {
+    img {
+      width: 30px;
+      border-radius: 7px;
       transition: all .5s;
 
-      @include media-breakpoint-up(xxl-extra) {
-        font-size: 22px;
+      &:hover {
+        transform: rotate(360deg);
       }
+    }
+  }
+
+  .nav {
+    .nav-link {
+      color: $theme4;
+      font-size: 14px;
+      padding: 0;
+      position: relative;
+      transition: all .5s;
 
       &:hover {
-        color: $primary;
+        color: $theme2;
+        margin-left: 6px;
+      }
+
+      &:before {
+        content: '\F280';
+        font-family: 'bootstrap-icons';
+        margin-right: 5px;
       }
     }
   }
-
-  .form-control {
-    font-size: 1rem;
-
-    @include media-breakpoint-up(xxl-extra) {
-      font-size: 1.25rem;
-    }
-
-    &::placeholder {
-      font-size: 1rem;
-
-      @include media-breakpoint-up(xxl-extra) {
-        font-size: 1.25rem;
-      }
-    }
-  }
-
-  .btn-subscribe {
-    font-size: 1rem;
-
-    @include media-breakpoint-up(xxl-extra) {
-      font-size: 22px;
-    }
-  }
-
-  .label-title,
-  .subscribe-label,
-  .copyright-text {
-    color: $theme4;
-    font-size: 18px;
-
-    @include media-breakpoint-up(xxl-extra) {
-      font-size: 22px;
-    }
-  }
-
-  .label-title {
-    @include media-breakpoint-up(sm) {
-      border-left: 1px solid $white;
-    }
-  }
-
 }
 
 // End: Footer Section CSS
@@ -471,10 +321,6 @@ footer {
     box-shadow: 0 10px 60px rgba($theme1, 0.08);
     padding-top: 60px !important;
 
-    @include media-breakpoint-up(xxl-extra) {
-      padding-top: 90px !important;
-    }
-
     .icon {
       width: 80px;
       height: 80px;
@@ -483,24 +329,6 @@ footer {
       top: -40px;
       left: 50%;
       transform: translateX(-50%);
-
-      @include media-breakpoint-up(xxl-extra) {
-        top: -50px;
-      }
-
-      img {
-
-        @include media-breakpoint-down(xxl-extra) {
-          width: 40px;
-          height: 40px;
-          object-fit: contain;
-        }
-      }
-
-      @include media-breakpoint-up(xxl-extra) {
-        width: 100px;
-        height: 100px;
-      }
     }
   }
 }

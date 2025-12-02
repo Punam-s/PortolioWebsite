@@ -1,149 +1,199 @@
-import React from 'react';
+import React, { useState, useEffect, useContext } from "react";
 import "./Home.scss";
-import { Row, Col, Button } from 'react-bootstrap';
-import { useNavigate, Link } from 'react-router-dom';
+// import { Row, Col, Form, Button } from "react-bootstrap";
+import { useParams } from "react-router-dom";
+import axios from "axios";
+
+import { MyProjectsList } from "./components/MyProjectsList"; //new code 7-11-2025
+import { BannerData } from "./components/BannerData"; //new code 7-11-2025
+import { AboutUsData } from "./components/AboutUsData"; //new code 7-11-2025
+import { ExpertiesList } from "./components/ExpertiesList"; //new code 7-11-2025
+import { SkillList } from "./components/SkillList"; //new code 7-11-2025
+import { ContactUs } from "./components/ContactUs"; //new code 7-11-2025
+
+import { PortfolioContext } from "../../context/PortfolioContext"; //new code 7-11-2025
+
+import { VideoModal } from "./components/VideoModal";
+
+// import { getPortfolioData } from "../../api/api"; // Import the API function // new code 7-11-2025
 
 export const Home = () => {
-  const navigate = useNavigate();
-  const userInfo = localStorage.getItem("user")
-    ? JSON.parse(localStorage.getItem("user"))
-    : null;
 
+    const BASE_URL = "http://localhost/ProjectPortfolio/PortfolioAdminPanelBackend/public/api";
 
+    const { employee_id } = useParams(); // ✅ Hook called at top-level
 
-  return (
-    <div className="home-page">
-      {/* Hero Banner Section */}
-      <section className="hero-banner-section bg-primary d-flex align-items-center py-5 py-md-0">
-        <div className="container-xl position-relative my-md-0">
-          <Row className="align-items-center g-4">
-            <Col md={6}>
-              <div className="content-wrapper text-center text-md-start">
-                <div className="hero-heading text-light lh-sm mb-3"><span className="text-warning">Welcome</span> to Yoospeak App</div>
-                <div className="fs-4 text-white">Learn English for work, school, and daily life.</div>
-                <div className="wrapper mt-4 mt-md-5 pt-xl-2 pt-xxl-5">
-                  <div className="fs-4 fw-semibold text-white mb-3">Download Yoospeak App</div>
-                  <div className="app-btn-wrapper d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
-                    <Link className="text-md-end" to={'https://play.google.com/store/games'} target="_blank">
-                      <img src={require('../../assets/images/play-store.png')} className="img-fluid rounded-3" alt='Google Play Store' />
-                    </Link>
-                    <Link to={'https://appstoreconnect.apple.com/login'} target="_blank">
-                      <img src={require('../../assets/images/app-store.png')} className="img-fluid rounded-3" alt='App Store' />
-                    </Link>
-                  </div>
+    // Video Modal Popup
+    const [showVideoModal, setShowVideoModal] = useState(false);
+    const openVideoModal = () => setShowVideoModal(true);
+    const closeVideoModal = () => setShowVideoModal(false);
+
+    const [banner, setBanner] = useState(null);
+    const [aboutUs, setAboutUs] = useState(null);
+    const [experties, setExperties] = useState([]); // new code
+    const [mySkills, setMySkills] = useState([]); // new code
+    const [myProjects, setProjects] = useState([]);
+    const [contactData, setContact] = useState([]);
+    const [userData, setUser] = useState([]);
+
+    const [loading, setLoading] = useState(true);
+
+    // for footer
+    const { setFooterData, setUserData, setBannerData } = useContext(PortfolioContext);
+    
+    // Fetch data from API on page load
+    useEffect(() => {
+        fetchAllData(employee_id); // pass ID
+    }, []);
+
+    const fetchAllData = async (employee_id) => {
+        
+        try {
+
+            setLoading(true);
+
+            // const response = await getPortfolioData(); // Laravel API call
+            // const response = await axios.get(`${BASE_URL}/portfolio`, {
+            //     params: { employee_id }
+            // }); // Laravel API call
+
+            // const response = await axios.get('http://localhost/ProjectPortfolio/PortfolioAdminPanelBackend/public/api/portfolio/1');
+            // const response = await axios.get(`${BASE_URL}/portfolio`, {
+            //     params: { employee_id }
+            // });
+
+            // const employee_id = 1;
+            
+            const response = await axios.get(`${BASE_URL}/portfolio/${employee_id}`);
+            
+            // Defensive: check common shapes and fallbacks
+            // Common API structures: { data: {...} } or { data: { banner: {...}, projects: [...] } }
+            const resData = response?.data ?? response;
+
+            if (resData?.data) {
+                // e.g. response.data.data.banner or response.data.data.projects
+                const inner = resData.data;
+                // console.log(inner.skills, "my skills");
+
+                setBanner(inner.banner ?? inner); // if banner field exists use it else set whole inner
+                setAboutUs(inner.about_us ?? inner); // if banner field exists use it else set whole inner
+                setExperties(inner.experties  ?? inner.experties  ?? []);
+                setMySkills(inner.my_skills  ?? inner.my_skills  ?? []);
+                setProjects(inner.projects ?? inner.projects ?? []); // try likely fields
+                setContact(inner.contact ?? inner.contactus ?? null);
+
+                // for footer
+                setFooterData(inner.contact ?? null);
+                setUserData(inner.user ?? null);
+                setBannerData(inner.banner ?? null);
+
+                setUser(inner.user ?? inner);
+            } else {
+                // fallback: response.data might already be the payload
+                setBanner(resData.banner ?? null);
+                setAboutUs(resData.about_us ?? null);
+                setExperties(resData.experties  ?? resData.experties ?? []);
+                setMySkills(resData.my_skills  ?? resData.mySkills ?? []);
+                setProjects(resData.projects ?? resData.projects ?? []);
+                setContact(resData.contact ?? resData.contactus ?? null );
+
+                // for footer
+                setFooterData(resData.contact ?? null);
+                setUserData(resData.user ?? null);
+                setBannerData(resData.banner ?? null);
+
+                setUser(resData.user ?? null);
+            }
+        } catch (error) {
+            console.error("Error fetching projects:", error);
+            setLoading(false);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    // ⛔ Show loader until ALL content has loaded
+    if (loading) {
+        return (
+            <>
+            <div className="full-page-loader d-flex justify-content-center align-items-center">
+                <div className="spinner-border text-primary" style={{ width: "4rem", height: "4rem" }}>
                 </div>
-              </div>
-            </Col>
-            <Col md={6} className="text-center">
-              <div className="img-wrapper text-center">
-                <img src={require('../../assets/images/hero-banner-img1.png')} alt="Banner" className="img-fluid w-100 mb-n4" />
-              </div>
-            </Col>
-          </Row>
-        </div>
-      </section>
-
-      {/* Our Features Section */}
-      <section className="our-feature-section py-5">
-        <div className="container-xl">
-          <div className="heading-wrapper text-center mx-auto mb-4 pb-2 pb-md-4" style={{ maxWidth: '600px' }}>
-            <div className="section-heading mb-2 mb-xl-3">Our <span className="text-success">Features</span></div>
-            <div className="sub-title">Find the Right Class for You</div>
-          </div>
-
-          <Row className="align-items-center g-4 g-lg-5">
-            <Col md={6}>
-              <div className="left-section">
-                <div className="img-wrapper position-relative text-center">
-                  <img src={require('../../assets/images/our-feature.png')} className="img-fluid animate-bounce mx-auto" alt="Our Feature" />
-                </div>
-              </div>
-            </Col>
-            <Col md={6}>
-              <div className="right-section text-center text-md-start">
-                <div className="main-heading mb-3">Browse <span>available</span> classes (date & time).</div>
-                <div className="sub-title">Reserve your spot.</div>
-              </div>
-            </Col>
-          </Row>
-        </div>
-      </section>
-
-      {/* Meet Teacher Section */}
-      <section className="meet-teacher-section py-5">
-        <div className="container-xl">
-          <Row className="align-items-center flex-column-reverse flex-md-row g-4 g-lg-5">
-            <Col md={6}>
-              <div className="right-section text-center text-md-start">
-                <div className="main-heading mb-3"><span>Meet</span> teachers and see their profiles</div>
-                <div className="sub-title">Enter the classroom.</div>
-              </div>
-            </Col>
-            <Col md={6}>
-              <div className="left-section">
-                <div className="img-wrapper position-relative text-center">
-                  <img src={require('../../assets/images/meet-teacher.png')} className="img-fluid animate-bounce mx-auto" alt="Meet Teacher" />
-                </div>
-              </div>
-            </Col>
-          </Row>
-        </div>
-      </section>
-
-      {/* Join Live Section */}
-      <section className="our-feature-section py-5">
-        <div className="container-xl">
-          <Row className="align-items-center g-4 g-lg-5">
-            <Col md={6}>
-              <div className="left-section">
-                <div className="img-wrapper position-relative text-center">
-                  <img src={require('../../assets/images/join-live-session.png')} className="img-fluid animate-bounce mx-auto" alt="Join Live Sessions" />
-                </div>
-              </div>
-            </Col>
-            <Col md={6}>
-              <div className="right-section text-center text-md-start">
-                <div className="main-heading mb-3"><span>Join live</span> sessions & watch recordings later.</div>
-                <div className="sub-title">Replay past sessions.</div>
-              </div>
-            </Col>
-          </Row>
-        </div>
-      </section>
-
-      {/* Choose 1 To 1 Section */}
-      <section className="one-to-one-section py-5">
-        <div className="container-xl">
-          <Row className="align-items-center flex-column-reverse flex-md-row g-4 g-lg-5">
-            <Col md={6}>
-              <div className="right-section text-center text-md-start">
-                <div className="main-heading mb-3"><span>Choose 1-on-1</span> or group classes.</div>
-                <div className="sub-title">View teacher list.</div>
-              </div>
-            </Col>
-            <Col md={6}>
-              <div className="left-section">
-                <div className="img-wrapper position-relative text-center">
-                  <img src={require('../../assets/images/one-on-one.png')} className="img-fluid animate-bounce mx-auto" alt="Choose One To One" />
-                </div>
-              </div>
-            </Col>
-          </Row>
-        </div>
-      </section>
-
-      {/* Practice Together Section */}
-      <section className="practice-together-section py-5">
-        <div className="container-xl">
-          <div className="img-wrapper position-relative text-center">
-            <img src={require('../../assets/images/practice-together.png')} className="img-fluid w-100 object-fit-cover rounded-4" alt="Practice Together" style={{minHeight:'300px'}} />
-            <div className="heading-wrapper position-absolute w-100 top-50 start-50 translate-middle text-center mt-xl-n5 mx-auto p-3" style={{ maxWidth: '600px' }}>
-              <div className="fs-2 fw-semibold text-white text-uppercase mb-4">Practice Together, Learn Together</div>
-              <Button variant='warning' className="btn-custom">Learn More</Button>
             </div>
-          </div>
+            </>
+        );
+    };
+
+    return (
+        <div className="home-page">
+            {/* Hero Banner Section */}
+            { banner && banner.heading !== null ? (
+                <section id="heroBannerSection" className="hero-banner-section bg-primary d-flex align-items-center py-5 py-md-0">
+                    <div className="container-xl position-relative my-md-0">
+                        {/* pass openVideoModal so BannerData can open popup */}
+                        <BannerData banner={banner} openVideoModal={openVideoModal}  user = {userData} />
+                    </div>
+
+                    <VideoModal show={showVideoModal} onClose={closeVideoModal} banner={banner} />
+                </section>
+                )
+            : null}
+
+            {/* About Section */}
+            { aboutUs ? (
+                <section id="aboutSection" className="about-section bg-light py-5">
+                    <div className="container-xl my-md-4">
+                        <AboutUsData aboutUs={aboutUs} />
+                    </div>
+                </section>
+                ) : null
+            }
+
+            {/* Our Serviecs Section */}
+            { experties && experties.heading !== null && experties.description !== null ? (
+            <section
+                id="servicesSection"
+                className="our-services-section bg-primary bg-opacity-10 py-5"
+            >
+                <div className="container-xl my-md-4">
+                    <ExpertiesList experties={experties} />
+                </div>
+            </section>
+            ) : null}
+
+            {/* My Skills Section */}
+            { mySkills && mySkills.heading !== null && mySkills.description !== null ? (
+            <section id="skillsSection" className="my-skills-section bg-white py-5">
+                <div className="container-xl my-md-3 position-relative">
+                    <SkillList mySkills={mySkills} />
+                </div>
+            </section>
+            ) : null}
+
+            {/* My Projects Section */}
+            { myProjects ? (
+            <section
+                id="projectSection"
+                className="my-projects-section bg-success bg-opacity-10 py-5"
+            >
+                <div className="container-xl my-md-3 position-relative">
+                    
+                    <MyProjectsList myProjects = {myProjects} />
+                    
+                </div>
+            </section>
+            ) : null}
+
+            {/* Contact Us Section */}
+            <section
+                id="contactSection"
+                className="get-in-touch-section overlay-wrapper py-5"
+            >
+                <div className="container-xl my-md-3">
+                    <ContactUs contactData = {contactData} user = {userData} />
+                </div>
+                
+            </section>
         </div>
-      </section>
-    </div>
-  )
-}
+    );
+};

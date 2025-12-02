@@ -1,46 +1,48 @@
-import React from 'react';
-import './App.scss';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import React, { useEffect } from "react";
+// AOS Animation NPM
+import AOS from "aos";
+import "aos/dist/aos.css";
+import "./App.scss";
 
-// Auth Pages
-import { LogIn } from './pages/authentication/LogIn';
-import { SignUp } from './pages/authentication/SignUp';
-import { ForgotPassword } from './pages/authentication/ForgotPassword';
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 // Main Layout and Pages
-import { Layout } from './components/layouts/Layout';
-import { Home } from './pages/Homepage/Home';
-import { AboutUs } from './pages/AboutUs';
-import { ContactUs } from './pages/ContactUs';
-import { PageNotFound } from './pages/PageNotFound';
-import OtpVerification from './pages/authentication/OtpVerification';
-import Privacy from './pages/PrivacyPolicy/Privacy';
+import { Layout } from "./components/layouts/Layout";
+import { Home } from "./pages/Homepage/Home";
+import { PageNotFound } from "./pages/PageNotFound";
+import ScrollToTopOnRouteChange from "./components/ScrollToTopOnRouteChange";
+import ScrollToTopButton from "./components/ScrollToTopButton";
 
 function App() {
+  // AOS Animations
+    useEffect(() => {
+        AOS.init({
+            offset: 120,
+            duration: 800,
+            easing: "ease-in-out",
+            // once: true
+        }); // set options as needed
+    }, []);
+
   return (
     <>
-      <BrowserRouter>
-        <Routes>
-          {/* Auth Routes */}
-          {/* Redirect root to /login */}
-          {/* <Route path="/" element={<Navigate to="/login" replace />} /> */}
-          <Route path="/login" element={<LogIn />} />
-          <Route path="/signup" element={<SignUp />} />
-          <Route path="/OtpVerification" element={<OtpVerification />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
+        <BrowserRouter>
+            {/* When redirect to any page, page should load from top */}
+            <ScrollToTopOnRouteChange />
+            
+                <Routes>
+                    {/* Main Layout Routes */}
+                    <Route path="/:employee_id" element={<Layout />}>
+                        <Route index element={<Home />} />
+                        {/* <Route path="about" element={<AboutUs />} /> */}
+                        <Route path="*" element={<PageNotFound />} />
+                    </Route>
 
-          {/* Super Admin Route */}
+                    <Route path="*" element={<PageNotFound />} />
+                </Routes>
 
-          {/* Main Layout Routes */}
-          <Route path="/" element={<Layout />}>
-            <Route index element={<Home />} />
-            <Route path="about" element={<AboutUs />} />
-            <Route path="contact" element={<ContactUs />} />
-            <Route path="privacy-policy" element={<Privacy />} />
-            <Route path="*" element={<PageNotFound />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+            <ScrollToTopButton /> {/* Manual button */}
+        </BrowserRouter>
     </>
   );
 }
